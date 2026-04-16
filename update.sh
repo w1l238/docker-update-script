@@ -110,8 +110,8 @@ declare -a services=()
 # While loop through subfolder(s) within arg folder
 while IFS= read -r -d '' compose_file; do
     dir="$(dirname "$compose_file")"
-    # Subfolder(s) with a Dockerfile are locally-built images — skip them
-    [[ -f "$dir/Dockerfile" ]] && continue
+    # Subfolder(s) with a Dockerfile anywhere inside are locally-built images — skip them
+    find "$dir" -name "Dockerfile" -print -quit | grep -q . && continue
     services+=("$(basename "$dir")")
 done < <(find "$TARGET_DIR" -mindepth 2 -maxdepth 2 -name "docker-compose.yml" -print0 | sort -z)
 
