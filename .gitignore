@@ -1,0 +1,8 @@
+# Gitignore files
+
+# formulating text files
+script-purpose.md
+
+# LLMs
+GEMINI.md
+CLAUDE.md
